@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alpha+</string>
+    <string name="tagline">Alpha power, limitless freedom</string>
+    <string name="splash_loading">Preparing the pack…</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_configs">Configs</string>
+    <string name="nav_free">Free</string>
+    <string name="nav_settings">Settings</string>
+
+    <string name="status_disconnected">Disconnected</string>
+    <string name="status_connecting">Connecting…</string>
+    <string name="status_connected">Connected</string>
+    <string name="status_disconnecting">Disconnecting…</string>
+    <string name="btn_connect">Connect</string>
+    <string name="btn_disconnect">Disconnect</string>
+
+    <string name="selected_server">Selected config</string>
+    <string name="no_server_selected">No config selected; pick one from the Configs tab</string>
+    <string name="traffic_down">Download</string>
+    <string name="traffic_up">Upload</string>
+    <string name="session_time">Session time</string>
+
+    <string name="configs_title">My configs</string>
+    <string name="search_hint">Search configs…</string>
+    <string name="chip_all">All</string>
+    <string name="fab_add">Add config</string>
+    <string name="empty_configs">No configs yet; tap + to add your first one</string>
+
+    <string name="add_title">Add config</string>
+    <string name="add_paste_hint">Paste config links here, one per line&#10;(vless:// vmess:// trojan:// ss:// ssr:// hy2:// tuic:// socks:// http:// or a WireGuard .conf text)</string>
+    <string name="add_from_clipboard">Add from clipboard</string>
+    <string name="add_manual">Add manually</string>
+    <string name="add_sub_hint">Subscription URL (optional)</string>
+    <string name="add_sub_btn">Add via subscription</string>
+    <string name="add_btn">Add</string>
+    <string name="add_count_added">%d configs added</string>
+    <string name="add_count_ignored">%d duplicates ignored</string>
+    <string name="add_invalid">No valid config found</string>
+
+    <string name="manual_title">Add manually</string>
+    <string name="manual_protocol">Protocol</string>
+    <string name="manual_address">Server address (IP or domain)</string>
+    <string name="manual_port">Port</string>
+    <string name="manual_uuid">ID / secret (UUID or password)</string>
+    <string name="manual_method">Shadowsocks cipher</string>
+    <string name="manual_security">Security</string>
+    <string name="manual_security_none">None</string>
+    <string name="manual_sni">SNI</string>
+    <string name="manual_fp">Fingerprint</string>
+    <string name="manual_pbk">Reality public key (pbk)</string>
+    <string name="manual_sid">Reality short ID (sid)</string>
+    <string name="manual_nettype">Network type</string>
+    <string name="manual_path">WebSocket path</string>
+    <string name="manual_host">Host header</string>
+    <string name="manual_flow">Flow (VLESS)</string>
+    <string name="manual_wireguard_hint">For WireGuard paste the whole .conf file into the paste box</string>
+
+    <string name="free_title">Free configs</string>
+    <string name="free_desc">Pick a country, choose a protocol and grab 10 fresh configs</string>
+    <string name="free_auto_update">Auto update every 1 hour</string>
+    <string name="free_last_update">Last update: %s</string>
+    <string name="free_never">Not updated yet</string>
+    <string name="free_update_now">Update now</string>
+    <string name="free_country_all">All countries</string>
+    <string name="free_protocol_title">Which protocol should the configs use?</string>
+    <string name="free_fetching">Collecting fresh configs…</string>
+    <string name="free_result_ok">10 new configs added</string>
+    <string name="free_result_partial">%d new configs added</string>
+    <string name="free_result_empty">No fresh config found; try again in a moment</string>
+    <string name="free_need_internet">Internet connection is required to fetch free configs</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="settings_engine">Connection engine</string>
+    <string name="settings_engine_desc">Xray and sing-box cores ship with the APK; if missing use \"Download cores\"</string>
+    <string name="settings_adblock">Ad blocking</string>
+    <string name="settings_adblock_desc">Ad and tracker domains are blocked inside the tunnel</string>
+    <string name="settings_ipv6">IPv6 support</string>
+    <string name="settings_ipv6_desc">Route IPv6 inside the tunnel</string>
+    <string name="settings_dns">DNS server</string>
+    <string name="settings_vpn_mode">Connection mode</string>
+    <string name="settings_vpn_mode_tun">Full (TUN)</string>
+    <string name="settings_vpn_mode_compat">Compatible (proxy)</string>
+    <string name="settings_vpn_mode_desc">Full mode tunnels all traffic; when no TUN engine is available, compatible mode is used automatically</string>
+    <string name="settings_sub_url">Personal subscription URL</string>
+    <string name="settings_sub_url_desc">Used when public sources are empty</string>
+    <string name="settings_cores">Core management</string>
+    <string name="settings_cores_download">Download / update cores</string>
+    <string name="settings_ping_all">Ping test all configs</string>
+    <string name="settings_clear_free">Delete free configs</string>
+    <string name="settings_clear_free_confirm">Delete all free configs?</string>
+    <string name="settings_about">About Alpha+</string>
+    <string name="settings_about_text">Alpha+ v1.0.0 — Alpha power, limitless freedom.\nProtocols: VLESS (Reality), VMess, Trojan, Shadowsocks, WireGuard, Hysteria2, TUIC, SOCKS, HTTP and SSR (import only).\nAd blocking works with the Xray core.\nUse responsibly.</string>
+
+    <string name="core_downloading">Downloading core…</string>
+    <string name="core_ready">Core ready</string>
+    <string name="core_error">Core preparation failed: %s</string>
+    <string name="core_missing_singbox">sing-box core is missing; use \"Download cores\" for Hysteria2/TUIC</string>
+
+    <string name="ping_running">Running ping test…</string>
+    <string name="ping_done">Ping test finished</string>
+    <string name="ping_fail">Failed</string>
+
+    <string name="delete_confirm">Delete this config?</string>
+    <string name="copy_done">Config link copied</string>
+    <string name="clip_empty">Clipboard is empty or has no valid config</string>
+
+    <string name="notif_channel">Connection status</string>
+    <string name="notif_connected_title">Alpha+ connected</string>
+    <string name="notif_connected_text">Active config: %s</string>
+    <string name="notif_connecting_title">Alpha+ connecting…</string>
+    <string name="notif_connecting_text">Please wait a moment</string>
+    <string name="notif_downloading">Preparing cores (%d%%)</string>
+    <string name="notif_action_disconnect">Disconnect</string>
+
+    <string name="vpn_prepare">Permission is required to start the VPN</string>
+    <string name="vpn_no_engine">No TUN engine found; compatible (proxy) mode will be used</string>
+    <string name="vpn_start_fail">Connection failed: %s</string>
+
+    <string name="protocol_vless">VLESS</string>
+    <string name="protocol_vmess">VMess</string>
+    <string name="protocol_trojan">Trojan</string>
+    <string name="protocol_ss">Shadowsocks</string>
+    <string name="protocol_ssr">SSR (import only)</string>
+    <string name="protocol_hy2">Hysteria2</string>
+    <string name="protocol_tuic">TUIC</string>
+    <string name="protocol_wireguard">WireGuard</string>
+    <string name="protocol_socks">SOCKS5</string>
+    <string name="protocol_http">HTTP</string>
+    <string name="protocol_unknown">Unknown</string>
+    <string name="country_unknown">Unknown</string>
+
+    <string name="ok">OK</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="error">Error</string>
+    <string name="save">Save</string>
+</resources>

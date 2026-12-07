@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Alpha+</string>
+    <string name="tagline">قدرت یک گرگ، آزادی بی‌مرز</string>
+    <string name="splash_loading">آماده‌سازی گرگ‌ها…</string>
+
+    <string name="nav_home">خانه</string>
+    <string name="nav_configs">کانفیگ‌ها</string>
+    <string name="nav_free">رایگان</string>
+    <string name="nav_settings">تنظیمات</string>
+
+    <string name="status_disconnected">متصل نیست</string>
+    <string name="status_connecting">در حال اتصال…</string>
+    <string name="status_connected">متصل شد</string>
+    <string name="status_disconnecting">در حال قطع…</string>
+    <string name="btn_connect">اتصال</string>
+    <string name="btn_disconnect">قطع اتصال</string>
+
+    <string name="selected_server">کانفیگ انتخاب‌شده</string>
+    <string name="no_server_selected">کانفیگی انتخاب نشده؛ از بخش کانفیگ‌ها یکی را انتخاب کن</string>
+    <string name="traffic_down">دانلود</string>
+    <string name="traffic_up">آپلود</string>
+    <string name="session_time">مدت اتصال</string>
+
+    <string name="configs_title">کانفیگ‌های من</string>
+    <string name="search_hint">جستجو در کانفیگ‌ها…</string>
+    <string name="chip_all">همه</string>
+    <string name="fab_add">افزودن کانفیگ</string>
+    <string name="empty_configs">هنوز کانفیگی نداری؛ با دکمه + اولین کانفیگ را اضافه کن</string>
+
+    <string name="add_title">افزودن کانفیگ</string>
+    <string name="add_paste_hint">لینک کانفیگ را اینجا بچسبان؛ هر خط یک کانفیگ&#10;(vless:// vmess:// trojan:// ss:// ssr:// hy2:// tuic:// socks:// http:// یا متن کانفیگ WireGuard)</string>
+    <string name="add_from_clipboard">افزودن از کلیپ‌بورد</string>
+    <string name="add_manual">افزودن دستی</string>
+    <string name="add_sub_hint">لینک سابسکریپشن (اختیاری)</string>
+    <string name="add_sub_btn">افزودن با سابسکریپشن</string>
+    <string name="add_btn">افزودن</string>
+    <string name="add_count_added">%d کانفیگ اضافه شد</string>
+    <string name="add_count_ignored">%d تکراری نادیده گرفته شد</string>
+    <string name="add_invalid">کانفیگ معتبری پیدا نشد</string>
+
+    <string name="manual_title">افزودن دستی</string>
+    <string name="manual_protocol">پروتکل</string>
+    <string name="manual_address">آدرس سرور (IP یا دامنه)</string>
+    <string name="manual_port">پورت</string>
+    <string name="manual_uuid">شناسه / رمز (UUID یا پسورد)</string>
+    <string name="manual_method">روش رمزنگاری Shadowsocks</string>
+    <string name="manual_security">امنیت</string>
+    <string name="manual_security_none">بدون رمز</string>
+    <string name="manual_sni">SNI</string>
+    <string name="manual_fp">اثرانگشت (fingerprint)</string>
+    <string name="manual_pbk">کلید عمومی Reality (pbk)</string>
+    <string name="manual_sid">شناسه کوتاه Reality (sid)</string>
+    <string name="manual_nettype">نوع شبکه</string>
+    <string name="manual_path">مسیر WebSocket</string>
+    <string name="manual_host">هدر Host</string>
+    <string name="manual_flow">Flow (VLESS)</string>
+    <string name="manual_wireguard_hint">برای WireGuard کل متن فایل conf. را در جعبه چسباندن بگذار</string>
+
+    <string name="free_title">کانفیگ رایگان</string>
+    <string name="free_desc">کشور را انتخاب کن، پروتکل را مشخص کن و ۱۰ کانفیگ تازه بگیر</string>
+    <string name="free_auto_update">بروزرسانی خودکار هر ۱ ساعت</string>
+    <string name="free_last_update">آخرین بروزرسانی: %s</string>
+    <string name="free_never">هنوز بروزرسانی نشده</string>
+    <string name="free_update_now">بروزرسانی الان</string>
+    <string name="free_country_all">همه کشورها</string>
+    <string name="free_protocol_title">کانفیگ‌ها با چه پروتکلی باشند؟</string>
+    <string name="free_fetching">در حال جمع‌آوری کانفیگ‌های تازه…</string>
+    <string name="free_result_ok">۱۰ کانفیگ جدید اضافه شد</string>
+    <string name="free_result_partial">%d کانفیگ جدید اضافه شد</string>
+    <string name="free_result_empty">کانفیگ تازه‌ای پیدا نشد؛ چند لحظه بعد دوباره امتحان کن</string>
+    <string name="free_need_internet">برای گرفتن کانفیگ رایگان به اینترنت نیاز است</string>
+
+    <string name="settings_title">تنظیمات</string>
+    <string name="settings_engine">موتور اتصال</string>
+    <string name="settings_engine_desc">کرن‌های Xray و sing-box با نصب APK همراه برنامه هستند؛ در صورت نبود، از «دانلود کرن‌ها» استفاده کن</string>
+    <string name="settings_adblock">بلاک تبلیغات</string>
+    <string name="settings_adblock_desc">دامنه‌های تبلیغاتی و ردیاب‌ها داخل تونل مسدود می‌شوند</string>
+    <string name="settings_ipv6">پشتیبانی IPv6</string>
+    <string name="settings_ipv6_desc">مسیردهی IPv6 داخل تونل</string>
+    <string name="settings_dns">سرور DNS</string>
+    <string name="settings_vpn_mode">حالت اتصال</string>
+    <string name="settings_vpn_mode_tun">کامل (TUN)</string>
+    <string name="settings_vpn_mode_compat">سازگار (پروکسی)</string>
+    <string name="settings_vpn_mode_desc">حالت کامل کل ترافیک را تونل می‌کند؛ اگر موتور TUN در دسترس نباشد، حالت سازگار به‌صورت خودکار استفاده می‌شود</string>
+    <string name="settings_sub_url">لینک سابسکریپشن شخصی</string>
+    <string name="settings_sub_url_desc">وقتی منابع عمومی خالی باشند از این لینک استفاده می‌شود</string>
+    <string name="settings_cores">مدیریت کرن‌ها</string>
+    <string name="settings_cores_download">دانلود / بروزرسانی کرن‌ها</string>
+    <string name="settings_ping_all">تست پینگ همه کانفیگ‌ها</string>
+    <string name="settings_clear_free">پاک کردن کانفیگ‌های رایگان</string>
+    <string name="settings_clear_free_confirm">همه کانفیگ‌های رایگان پاک شوند؟</string>
+    <string name="settings_about">درباره Alpha+</string>
+    <string name="settings_about_text">Alpha+ نسخه 1.0.0 — قدرت یک گرگ، آزادی بی‌مرز.\nپروتکل‌ها: VLESS (Reality)، VMess، Trojan، Shadowsocks، WireGuard، Hysteria2، TUIC، SOCKS، HTTP و SSR (فقط ورود).\nبلاک تبلیغات در کرن Xray فعال می‌شود.\nاستفاده مسئولانه بر عهده کاربر است.</string>
+
+    <string name="core_downloading">در حال دانلود کرن…</string>
+    <string name="core_ready">کرن آماده است</string>
+    <string name="core_error">خطا در آماده‌سازی کرن: %s</string>
+    <string name="core_missing_singbox">کرن sing-box آماده نیست؛ برای Hysteria2/TUIC از «دانلود کرن‌ها» استفاده کن</string>
+
+    <string name="ping_running">در حال تست پینگ…</string>
+    <string name="ping_done">تست پینگ تمام شد</string>
+    <string name="ping_fail">ناموفق</string>
+
+    <string name="delete_confirm">این کانفیگ حذف شود؟</string>
+    <string name="copy_done">لینک کانفیگ کپی شد</string>
+    <string name="clip_empty">کلیپ‌بورد خالی است یا کانفیگ معتبری ندارد</string>
+
+    <string name="notif_channel">وضعیت اتصال</string>
+    <string name="notif_connected_title">Alpha+ متصل است</string>
+    <string name="notif_connected_text">کانفیگ فعال: %s</string>
+    <string name="notif_connecting_title">Alpha+ در حال اتصال…</string>
+    <string name="notif_connecting_text">لطفاً چند لحظه صبر کن</string>
+    <string name="notif_downloading">در حال آماده‌سازی کرن‌ها (%d%%)</string>
+    <string name="notif_action_disconnect">قطع</string>
+
+    <string name="vpn_prepare">برای راه‌اندازی VPN باید اجازه بدهی</string>
+    <string name="vpn_no_engine">موتور TUN پیدا نشد؛ حالت سازگار (پروکسی) استفاده می‌شود</string>
+    <string name="vpn_start_fail">اتصال برقرار نشد: %s</string>
+
+    <string name="protocol_vless">VLESS</string>
+    <string name="protocol_vmess">VMess</string>
+    <string name="protocol_trojan">Trojan</string>
+    <string name="protocol_ss">Shadowsocks</string>
+    <string name="protocol_ssr">SSR (فقط ذخیره)</string>
+    <string name="protocol_hy2">Hysteria2</string>
+    <string name="protocol_tuic">TUIC</string>
+    <string name="protocol_wireguard">WireGuard</string>
+    <string name="protocol_socks">SOCKS5</string>
+    <string name="protocol_http">HTTP</string>
+    <string name="protocol_unknown">ناشناخته</string>
+    <string name="country_unknown">ناشناخته</string>
+
+    <string name="ok">باشه</string>
+    <string name="cancel">لغو</string>
+    <string name="delete">حذف</string>
+    <string name="error">خطا</string>
+    <string name="save">ذخیره</string>
+</resources>

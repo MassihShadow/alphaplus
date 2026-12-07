@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background">#060A13</color>
+    <color name="surface">#0C1322</color>
+    <color name="surfaceAlt">#111B2E</color>
+    <color name="surfaceInner">#141F35</color>
+    <color name="stroke">#1D2A44</color>
+    <color name="strokeSoft">#24334F</color>
+
+    <color name="primary">#8B5CF6</color>
+    <color name="primaryDark">#6D28D9</color>
+    <color name="secondary">#38BDF8</color>
+    <color name="accent">#22D3EE</color>
+    <color name="gradientStart">#7C3AED</color>
+    <color name="gradientEnd">#2563EB</color>
+
+    <color name="textPrimary">#EAF0FA</color>
+    <color name="textSecondary">#8CA0BD</color>
+
+    <color name="green">#34D399</color>
+    <color name="orange">#F59E0B</color>
+    <color name="red">#F87171</color>
+
+    <color name="glow">#668B5CF6</color>
+    <color name="glowSoft">#337C3AED</color>
+    <color name="dotGray">#5A6B85</color>
+    <color name="launcherBgStart">#0B1022</color>
+    <color name="launcherBgEnd">#1E1B4B</color>
+</resources>
