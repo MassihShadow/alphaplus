@@ -81,17 +81,19 @@ jobs:
           fi
           echo "NDK root: $NDKROOT"
           NDKBIN="$NDKROOT/toolchains/llvm/prebuilt/linux-x86_64/bin"
-          CC="$NDKBIN/aarch64-linux-android24-clang"
-          mkdir -p /tmp/ndkwrap
-          ln -sf "$CC" /tmp/ndkwrap/aarch64-linux-android-gcc
-          ln -sf "$CC" /tmp/ndkwrap/aarch64-linux-android-cpp
-          ln -sf "$NDKBIN/llvm-ar" /tmp/ndkwrap/aarch64-linux-android-ar
-          ln -sf "$NDKBIN/llvm-strip" /tmp/ndkwrap/aarch64-linux-android-strip
-          export PATH=/tmp/ndkwrap:$PATH
+          # NOTE: the NDK's aarch64-linux-android24-clang is a wrapper SCRIPT
+          # that resolves itself via dirname $0, so it must not be symlinked;
+          # call the real clang binary with an explicit target instead.
+          CC="$NDKBIN/clang --target=aarch64-linux-android24"
+          PP="$NDKBIN/clang -E --target=aarch64-linux-android24"
+          AR="$NDKBIN/llvm-ar"
+          STRIP="$NDKBIN/llvm-strip"
           git clone --depth 1 https://github.com/heiher/hev-socks5-tunnel /tmp/hev
           cd /tmp/hev
           git submodule update --init --recursive --depth 1
-          make -j2 static CROSS_PREFIX=aarch64-linux-android- CFLAGS="-Wno-error" \
+          make -j2 static \
+            CC="$CC" PP="$PP" AR="$AR" STRIP="$STRIP" \
+            CFLAGS="-Wno-error" \
             ENABLE_MEMALLOC_SLICE=0 ENABLE_STACK_OVERFLOW_DETECTOR=1
           ls -la bin third-part/*/bin || true
           mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a"
