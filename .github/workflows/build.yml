@@ -93,7 +93,7 @@ jobs:
           git submodule update --init --recursive --depth 1
           make -j2 static \
             CC="$CC" PP="$PP" AR="$AR" STRIP="$STRIP" \
-            CFLAGS="-Wno-error" \
+            CFLAGS="-DFD_SET_DEFINED -DSOCKLEN_T_DEFINED -Wno-error" \
             ENABLE_MEMALLOC_SLICE=0 ENABLE_STACK_OVERFLOW_DETECTOR=1
           ls -la bin third-part/*/bin || true
           mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a"
