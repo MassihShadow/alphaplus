@@ -59,9 +59,49 @@ jobs:
           cp /tmp/tun2socks-bin "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/libtun2socks.so"
           ls -la "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/"
 
-      # NOTE: the optional JNI hev engine is intentionally not built here;
-      # the app falls back to the tun2socks binary (bundled above) and then
-      # to compatible proxy mode, so all TUN functionality is covered.
+      # ---------------- hev-socks5-tunnel (JNI TUN engine) ------------------
+      # Primary traffic engine: runs in-process, so the TUN fd from
+      # VpnService.establish() is used directly (child-process fd passing is
+      # unreliable on Android). Without it the app silently falls back to
+      # proxy-only mode, where most apps get no internet.
+      - name: Set up Android NDK
+        uses: nttld/setup-ndk@v1
+        id: ndk
+        with:
+          ndk-version: r26d
+          add-to-path: false
+
+      - name: Build hev TUN engine (JNI)
+        id: hev
+        run: |
+          set -e
+          NDKBIN="${{ steps.ndk.outputs.ndk-root }}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          CC="$NDKBIN/aarch64-linux-android24-clang"
+          mkdir -p /tmp/ndkwrap
+          ln -sf "$CC" /tmp/ndkwrap/aarch64-linux-android-gcc
+          ln -sf "$CC" /tmp/ndkwrap/aarch64-linux-android-cpp
+          ln -sf "$NDKBIN/llvm-ar" /tmp/ndkwrap/aarch64-linux-android-ar
+          ln -sf "$NDKBIN/llvm-strip" /tmp/ndkwrap/aarch64-linux-android-strip
+          export PATH=/tmp/ndkwrap:$PATH
+          git clone --depth 1 https://github.com/heiher/hev-socks5-tunnel /tmp/hev
+          cd /tmp/hev
+          git submodule update --init --recursive --depth 1
+          make -j2 static CROSS_PREFIX=aarch64-linux-android- CFLAGS="-Wno-error" \
+            ENABLE_MEMALLOC_SLICE=0 ENABLE_STACK_OVERFLOW_DETECTOR=1
+          ls -la bin third-part/*/bin || true
+          mkdir -p "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a"
+          $CC -shared -fPIC -O2 \
+            -o "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/libalphaplus-tun.so" \
+            "$GITHUB_WORKSPACE/app/src/main/jni/alphaplus_tun.c" \
+            -L/tmp/hev/bin -lhev-socks5-tunnel \
+            -L/tmp/hev/third-part/lwip/bin -llwip \
+            -L/tmp/hev/third-part/yaml/bin -lyaml \
+            -L/tmp/hev/third-part/hev-task-system/bin -lhev-task-system
+          ls -la "$GITHUB_WORKSPACE/app/src/main/jniLibs/arm64-v8a/"
+        continue-on-error: true
+
+      # When the hev engine cannot be built, the app still falls back to the
+      # bundled tun2socks binary and finally to compatible proxy mode.
 
       # ---------------- Gradle build ---------------------------------------
       - name: Set up Gradle

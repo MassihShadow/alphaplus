@@ -98,6 +98,19 @@ class AlphaVpnService : VpnService() {
                     VpnManager.setState(VpnState.CONNECTED, profile.remark, engineLabel())
                     notifyState()
                     startMeters()
+                    // Verify that traffic actually passes through the config;
+                    // if the server is dead the user gets an honest warning
+                    // instead of a silent "connected but no internet".
+                    scope.launch(Dispatchers.IO) {
+                        val ok = CoreManager.probeInternet()
+                        if (!ok) {
+                            VpnManager.setMessage(getString(R.string.probe_fail))
+                        } else if (VpnManager.state.value.message == getString(R.string.vpn_no_engine)) {
+                            // keep engine notice, connection itself is fine
+                        } else {
+                            VpnManager.setMessage(null)
+                        }
+                    }
                 }
                 else -> fail(tunnelErr)
             }
@@ -164,7 +177,7 @@ class AlphaVpnService : VpnService() {
         // 1) JNI hev engine (built by CI when available)
         if (HevTunnel.available()) {
             try {
-                val cfg = File(cacheDir, "hev.yaml")
+                val cfg = File(cacheDir, "hev.log")
                 val ok = HevTunnel.start(
                     workFd, "127.0.0.1", CoreManager.SOCKS_PORT, MTU, cfg.absolutePath
                 )

@@ -38,6 +38,8 @@ class FreeConfigsActivity : AppCompatActivity() {
         binding = ActivityFreeBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
+        binding.btnBack.setOnClickListener { finish() }
+
         binding.rvCountries.layoutManager = GridLayoutManager(this, 3)
 
         val isFa = resources.configuration.locales[0].language == "fa"

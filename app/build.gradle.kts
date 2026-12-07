@@ -14,8 +14,8 @@ android {
         // for apps targeting API 29+, and Alpha+ ships its Xray / sing-box cores
         // as executables bundled inside the APK (jniLibs trick).
         targetSdk = 28
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         vectorDrawables { useSupportLibrary = true }
     }
 

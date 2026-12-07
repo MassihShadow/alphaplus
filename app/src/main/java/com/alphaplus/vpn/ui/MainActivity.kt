@@ -28,6 +28,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
     private var pendingProfileId: Long = -1
     private var pulse: ValueAnimator? = null
+    private var lastState: VpnState = VpnState.DISCONNECTED
 
     private val vpnPermission =
         registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
@@ -82,6 +83,7 @@ class MainActivity : AppCompatActivity() {
             startActivity(Intent(this, ConfigsActivity::class.java))
             return
         }
+        Toast.makeText(this, getString(R.string.connecting_toast, profile.remark), Toast.LENGTH_SHORT).show()
         val prepare = VpnManager.prepareIntent(this)
         if (prepare != null) {
             pendingProfileId = profile.id
@@ -130,7 +132,21 @@ class MainActivity : AppCompatActivity() {
         val connected = s.state == VpnState.CONNECTED
         val connecting = s.state == VpnState.CONNECTING
         binding.imgConnectIcon.setImageResource(if (connected) R.drawable.ic_stop else R.drawable.ic_play)
-        binding.tvConnectLabel.setText(if (connected) R.string.btn_disconnect else R.string.btn_connect)
+        binding.tvConnectLabel.setText(
+            when {
+                connected -> R.string.btn_disconnect
+                connecting -> R.string.status_connecting
+                else -> R.string.btn_connect
+            }
+        )
+
+        // one-shot "connected" feedback
+        if (s.state != lastState) {
+            if (s.state == VpnState.CONNECTED) {
+                Toast.makeText(this, getString(R.string.connected_toast, s.remark), Toast.LENGTH_SHORT).show()
+            }
+            lastState = s.state
+        }
 
         if (connecting) startPulse() else stopPulse()
 

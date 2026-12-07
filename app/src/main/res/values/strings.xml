@@ -23,10 +23,20 @@
     <string name="session_time">مدت اتصال</string>
 
     <string name="configs_title">کانفیگ‌های من</string>
+    <string name="back">بازگشت</string>
     <string name="search_hint">جستجو در کانفیگ‌ها…</string>
     <string name="chip_all">همه</string>
     <string name="fab_add">افزودن کانفیگ</string>
     <string name="empty_configs">هنوز کانفیگی نداری؛ با دکمه + اولین کانفیگ را اضافه کن</string>
+
+    <string name="ping_test_btn">تست پینگ</string>
+    <string name="delete_all_btn">حذف همه</string>
+    <string name="delete_all_confirm">همه کانفیگ‌ها حذف شوند؟ این عمل قابل بازگشت نیست.</string>
+    <string name="delete_all_done">همه کانفیگ‌ها حذف شد</string>
+
+    <string name="connecting_toast">در حال اتصال به %s…</string>
+    <string name="connected_toast">متصل شد ✓ %s</string>
+    <string name="probe_fail">تونل وصل شد ولی اینترنت رد نمی‌شود؛ کانفیگ دیگه‌ای امتحان کن یا با «تست پینگ» سرورهای سالم را پیدا کن</string>
 
     <string name="add_title">افزودن کانفیگ</string>
     <string name="add_paste_hint">لینک کانفیگ را اینجا بچسبان؛ هر خط یک کانفیگ&#10;(vless:// vmess:// trojan:// ss:// ssr:// hy2:// tuic:// socks:// http:// یا متن کانفیگ WireGuard)</string>
@@ -72,6 +82,10 @@
     <string name="free_need_internet">برای گرفتن کانفیگ رایگان به اینترنت نیاز است</string>
 
     <string name="settings_title">تنظیمات</string>
+    <string name="settings_language">زبان برنامه</string>
+    <string name="lang_system">سیستمی</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
     <string name="settings_engine">موتور اتصال</string>
     <string name="settings_engine_desc">کرن‌های Xray و sing-box با نصب APK همراه برنامه هستند؛ در صورت نبود، از «دانلود کرن‌ها» استفاده کن</string>
     <string name="settings_adblock">بلاک تبلیغات</string>

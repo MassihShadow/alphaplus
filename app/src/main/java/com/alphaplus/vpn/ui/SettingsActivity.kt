@@ -4,7 +4,9 @@ import android.os.Bundle
 import android.widget.ArrayAdapter
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.lifecycleScope
 import com.alphaplus.vpn.R
 import com.alphaplus.vpn.core.CoreManager
@@ -22,11 +24,45 @@ class SettingsActivity : AppCompatActivity() {
 
     private val dnsList = listOf("8.8.8.8", "1.1.1.1", "9.9.9.9", "208.67.222.222")
 
+    // "" = follow system, "fa" = Persian, "en" = English
+    private val langTags = listOf("", "fa", "en")
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
         val prefs = Prefs.get(this)
+
+        binding.btnBack.setOnClickListener { finish() }
+
+        // ---------------- language ----------------
+        val langItems = listOf(
+            getString(R.string.lang_system),
+            getString(R.string.lang_fa),
+            getString(R.string.lang_en)
+        )
+        binding.spLang.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, langItems)
+        val curTag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        binding.spLang.setSelection(
+            when {
+                curTag.isBlank() -> 0
+                curTag.startsWith("fa") -> 1
+                else -> 2
+            }
+        )
+        binding.spLang.onItemSelectedListener = object : android.widget.AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(p: android.widget.AdapterView<*>?, v: android.view.View?, pos: Int, id: Long) {
+                val tag = langTags[pos]
+                val cur = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+                if (cur != tag) {
+                    AppCompatDelegate.setApplicationLocales(
+                        if (tag.isBlank()) LocaleListCompat.getEmptyLocaleList()
+                        else LocaleListCompat.forLanguageTags(tag)
+                    )
+                }
+            }
+            override fun onNothingSelected(p: android.widget.AdapterView<*>?) {}
+        }
 
         binding.swAdblock.isChecked = prefs.getBoolean(Prefs.KEY_ADBLOCK, true)
         binding.swAdblock.setOnCheckedChangeListener { _, c ->

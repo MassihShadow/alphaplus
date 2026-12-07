@@ -122,6 +122,11 @@ class Database(context: Context) {
         helper.writableDatabase.delete("profiles", "id=?", arrayOf(id.toString()))
     }
 
+    /** Deletes every stored config (manual + free). */
+    fun deleteAll() {
+        helper.writableDatabase.delete("profiles", null, null)
+    }
+
     fun updateLatency(id: Long, ms: Int) {
         val cv = ContentValues().apply { put("latency", ms); put("lastTest", System.currentTimeMillis()) }
         helper.writableDatabase.update("profiles", cv, "id=?", arrayOf(id.toString()))

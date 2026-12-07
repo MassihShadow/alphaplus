@@ -325,6 +325,98 @@ object CoreManager {
         return false
     }
 
+    // ------------------------------------------------------------ internet probe
+
+    /**
+     * Checks that traffic really passes through the local core: opens a raw
+     * SOCKS5 CONNECT to the local inbound with a *domain* target (so DNS is
+     * resolved by the remote server, not locally) and sends a tiny HTTP GET.
+     * A working config answers 204/2xx; a dead one times out.
+     */
+    fun probeInternet(attempts: Int = 2, timeoutMs: Int = 8000): Boolean {
+        val targets = listOf(
+            Triple("connectivitycheck.gstatic.com", 80, "/generate_204"),
+            Triple("cp.cloudflare.com", 80, "/generate_204")
+        )
+        for (i in 0 until attempts) {
+            for (t in targets) {
+                if (socksHttpGetOk(t.first, t.second, t.third, timeoutMs)) return true
+            }
+            if (i < attempts - 1) Thread.sleep(1200)
+        }
+        return false
+    }
+
+    private fun socksHttpGetOk(host: String, port: Int, path: String, timeoutMs: Int): Boolean {
+        var s: Socket? = null
+        return try {
+            s = Socket()
+            s.tcpNoDelay = true
+            s.connect(InetSocketAddress("127.0.0.1", SOCKS_PORT), timeoutMs)
+            s.soTimeout = timeoutMs
+            val out = s.getOutputStream()
+            val inp = s.getInputStream().buffered()
+
+            // SOCKS5 greeting, no auth
+            out.write(byteArrayOf(0x05, 0x01, 0x00)); out.flush()
+            val gr = ByteArray(2)
+            if (readFull(inp, gr) != 2) return false
+            if (gr[0] != 0x05.toByte() || gr[1] != 0x00.toByte()) return false
+
+            // CONNECT via domain name (remote DNS)
+            val hb = host.toByteArray(Charsets.US_ASCII)
+            val req = ByteArray(7 + hb.size)
+            req[0] = 0x05; req[1] = 0x01; req[2] = 0x00
+            req[3] = 0x03; req[4] = hb.size.toByte()
+            hb.copyInto(req, 5)
+            req[5 + hb.size] = ((port shr 8) and 0xFF).toByte()
+            req[6 + hb.size] = (port and 0xFF).toByte()
+            out.write(req); out.flush()
+
+            val hdr = ByteArray(4)
+            if (readFull(inp, hdr) != 4) return false
+            if (hdr[1] != 0x00.toByte()) return false
+            val atyp = hdr[3].toInt() and 0xFF
+            when (atyp) {
+                1 -> { val r = ByteArray(6); if (readFull(inp, r) != 6) return false }
+                4 -> { val r = ByteArray(18); if (readFull(inp, r) != 18) return false }
+                3 -> {
+                    val ln = ByteArray(1)
+                    if (readFull(inp, ln) != 1) return false
+                    val n = (ln[0].toInt() and 0xFF) + 2
+                    val r = ByteArray(n); if (readFull(inp, r) != n) return false
+                }
+                else -> return false
+            }
+
+            val http = "GET $path HTTP/1.1\r\nHost: $host\r\n" +
+                "User-Agent: AlphaPlus/1.0\r\nConnection: close\r\n\r\n"
+            out.write(http.toByteArray(Charsets.ISO_8859_1)); out.flush()
+
+            val buf = ByteArray(256)
+            val n = inp.read(buf)
+            val head = String(buf, 0, if (n > 0) n else 0, Charsets.ISO_8859_1)
+            head.startsWith("HTTP/") &&
+                Regex("HTTP/1\\.[01] 2\\d\\d").containsMatchIn(head)
+        } catch (_: Exception) {
+            false
+        } finally {
+            try { s?.close() } catch (_: Exception) {}
+        }
+    }
+
+    private fun readFull(inp: java.io.InputStream, buf: ByteArray, off0: Int = 0, len0: Int = buf.size): Int {
+        var off = off0
+        var total = 0
+        while (total < len0) {
+            val n = inp.read(buf, off, len0 - total)
+            if (n <= 0) break
+            off += n
+            total += n
+        }
+        return total
+    }
+
     fun markFreeRunning() {}
 }
 

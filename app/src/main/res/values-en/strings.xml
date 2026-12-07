@@ -23,10 +23,20 @@
     <string name="session_time">Session time</string>
 
     <string name="configs_title">My configs</string>
+    <string name="back">Back</string>
     <string name="search_hint">Search configs…</string>
     <string name="chip_all">All</string>
     <string name="fab_add">Add config</string>
     <string name="empty_configs">No configs yet; tap + to add your first one</string>
+
+    <string name="ping_test_btn">Ping test</string>
+    <string name="delete_all_btn">Delete all</string>
+    <string name="delete_all_confirm">Delete ALL configs? This cannot be undone.</string>
+    <string name="delete_all_done">All configs deleted</string>
+
+    <string name="connecting_toast">Connecting to %s…</string>
+    <string name="connected_toast">Connected ✓ %s</string>
+    <string name="probe_fail">Tunnel is up but no internet passes; try another config or find healthy servers with "Ping test"</string>
 
     <string name="add_title">Add config</string>
     <string name="add_paste_hint">Paste config links here, one per line&#10;(vless:// vmess:// trojan:// ss:// ssr:// hy2:// tuic:// socks:// http:// or a WireGuard .conf text)</string>
@@ -72,6 +82,10 @@
     <string name="free_need_internet">Internet connection is required to fetch free configs</string>
 
     <string name="settings_title">Settings</string>
+    <string name="settings_language">App language</string>
+    <string name="lang_system">System</string>
+    <string name="lang_fa">فارسی</string>
+    <string name="lang_en">English</string>
     <string name="settings_engine">Connection engine</string>
     <string name="settings_engine_desc">Xray and sing-box cores ship with the APK; if missing use \"Download cores\"</string>
     <string name="settings_adblock">Ad blocking</string>
