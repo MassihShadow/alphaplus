@@ -75,7 +75,12 @@ jobs:
         id: hev
         run: |
           set -e
-          NDKBIN="${{ steps.ndk.outputs.ndk-root }}/toolchains/llvm/prebuilt/linux-x86_64/bin"
+          NDKROOT="${{ steps.ndk.outputs.ndk-path }}"
+          if [ -z "$NDKROOT" ] || [ ! -d "$NDKROOT" ]; then
+            NDKROOT=$(ls -d /opt/hostedtoolcache/ndk/r26d/* 2>/dev/null | head -1)
+          fi
+          echo "NDK root: $NDKROOT"
+          NDKBIN="$NDKROOT/toolchains/llvm/prebuilt/linux-x86_64/bin"
           CC="$NDKBIN/aarch64-linux-android24-clang"
           mkdir -p /tmp/ndkwrap
           ln -sf "$CC" /tmp/ndkwrap/aarch64-linux-android-gcc
